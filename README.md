@@ -1,7 +1,7 @@
 # 🧠 Learn JavaScript
 
 A structured collection of JavaScript learning exercises, notes, and mini-projects that document my journey from fundamentals to advanced concepts.  
-This repository showcases my continuous progress as I master front-end and full-stack web development.
+This repository showcases my continuous progress while learning JavaScript.
 
 ---
 
