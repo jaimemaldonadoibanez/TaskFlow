@@ -1,100 +1,414 @@
+/* =========================================
+   1. VARIABLES CSS - TEMA OSCURO
+   ========================================= */
 
-.todo-container {
-    width: 320px;
-    margin: 60px auto;
-    padding: 25px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background-color: #f9f9ff;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    font-family: 'Segoe UI', sans-serif;
+:root {
+    color-scheme: dark;
+
+    --bg: #10101c;
+    --panel: #1b1b30;
+    --card: #25253e;
+    --text: #f4f2ff;
+    --muted: #b9b6d2;
+    --accent: #a78bfa;
+    --line: #41415c;
+    --button: #ddd0ff;
+    --ink: #241345;
+}
+
+
+/* =========================================
+   2. VARIABLES CSS - TEMA CLARO
+   ========================================= */
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #f1eef9;
+    --panel: #fff;
+    --card: #f0ecfa;
+    --text: #26203b;
+    --muted: #554b70;
+    --accent: #6941c6;
+    --line: #d4cbe8;
+    --button: #6941c6;
+    --ink: #fff;
+}
+
+
+/* =========================================
+   3. ESTILOS GENERALES
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
 }
 
 h1 {
-    text-align: center;
-    color: #4a4e69;
-    font-size: 1.6em;
-    margin-bottom: 20px;
+    font-size: 1.6rem;
 }
 
-#taskInput {
-    width: 70%;
-    padding: 8px;
-    border: 1px solid #bbb;
-    border-radius: 5px;
-    outline: none;
-    transition: 0.3s;
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
 }
 
-#taskInput:focus {
-    border-color: #5f6caf;
-    box-shadow: 0 0 5px rgba(95, 108, 175, 0.4);
+p,
+footer {
+    color: var(--muted);
 }
 
-.add-btn {
-    background-color: #5f6caf;
-    color: #fff;
-    border: none;
-    margin-top: 5px;
-    border-radius: 5px;
-    padding: 8px 12px;
+section {
+    margin-bottom: 24px;
+}
+
+
+/* =========================================
+   4. CONTENEDOR PRINCIPAL
+   ========================================= */
+
+.todo-container {
+    width: min(900px, 94%);
+    margin: 32px auto;
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 0 12px 40px #0002;
+}
+
+
+/* =========================================
+   5. DISTRIBUCIÓN FLEXBOX
+   ========================================= */
+
+.top,
+.brand,
+.hero,
+.entry,
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* =========================================
+   6. ENCABEZADO DE LA APLICACIÓN
+   ========================================= */
+
+.top {
+    justify-content: space-between;
+}
+
+
+/* =========================================
+   7. SECCIÓN DE BIENVENIDA
+   ========================================= */
+
+.hero {
+    margin: 24px 0;
+    padding: 24px;
+    background: var(--card);
+    border-radius: 18px;
+    justify-content: space-between;
+}
+
+.hero h2 {
+    font-size: 2rem;
+}
+
+.hero img {
+    width: 150px;
+    max-width: 35%;
+}
+
+
+/* =========================================
+   8. TARJETAS DE ESTADÍSTICAS
+   ========================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stats div {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 12px;
+    color: var(--muted);
+}
+
+.stats strong {
+    display: block;
+    color: var(--accent);
+    font-size: 1.8rem;
+}
+
+
+/* =========================================
+   9. BARRA DE PROGRESO
+   ========================================= */
+
+progress {
+    width: 100%;
+    accent-color: var(--accent);
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   10. FORMULARIO DE TAREAS
+   ========================================= */
+
+label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+input,
+button {
+    font: inherit;
+    border-radius: 9px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+
+
+/* =========================================
+   11. ESTILOS DE BOTONES
+   ========================================= */
+
+button {
+    background: var(--card);
+    color: var(--text);
     cursor: pointer;
-    transition: 0.3s;
+    transition: transform 0.2s, background 0.2s;
 }
 
-.add-btn:hover {
-    background-color: #40497c;
+button:hover {
+    transform: translateY(-2px);
 }
+
+.add-btn,
+button[aria-pressed="true"] {
+    background: var(--button);
+    color: var(--ink);
+}
+
+
+/* =========================================
+   12. ACCESIBILIDAD Y ENFOQUE
+   ========================================= */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   13. FILTROS DE TAREAS
+   ========================================= */
+
+.filters {
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+
+/* =========================================
+   14. LISTA DE TAREAS
+   ========================================= */
 
 .todo-list {
-    list-style-type: none;
+    list-style: none;
     padding: 0;
-    margin-top: 20px;
 }
 
 li {
-    margin: 10px 0;
-    padding: 8px 10px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background-color: #fff;
-    border: 1px solid #e2e2e2;
-    border-radius: 5px;
-    transition: 0.3s;
-}
-
-li:hover {
-    background-color: #eef0ff;
+    gap: 10px;
+    padding: 12px;
+    margin: 10px 0;
+    background: var(--card);
+    border-radius: 12px;
+    animation: appear 0.2s ease;
 }
 
 li span {
     flex: 1;
-    color: #333;
-    font-size: 15px;
+    overflow-wrap: anywhere;
 }
 
-li button {
-    margin-left: 10px;
-    padding: 6px 10px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    color: #fff;
-    font-size: 13px;
-    transition: 0.3s;
+
+/* =========================================
+   15. CASILLA DE VERIFICACIÓN
+   ========================================= */
+
+li input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
 }
 
-li button:nth-child(2) {
-    background-color: #ffc107;
-}
-li button:nth-child(2):hover {
-    background-color: #e0a800;
+
+/* =========================================
+   16. TAREAS COMPLETADAS
+   ========================================= */
+
+li.done span {
+    text-decoration: line-through;
+    color: var(--muted);
 }
 
-li button:nth-child(3) {
-    background-color: #dc3545;
+
+/* =========================================
+   17. BOTÓN DE ELIMINACIÓN
+   ========================================= */
+
+.delete {
+    color: #ff9eaa;
 }
-li button:nth-child(3):hover {
-    background-color: #b02a37;
+
+:root[data-theme="light"] .delete {
+    color: #a51c30;
+}
+
+
+/* =========================================
+   18. ESTADO SIN TAREAS
+   ========================================= */
+
+#empty {
+    text-align: center;
+    padding: 16px;
+}
+
+
+/* =========================================
+   19. MENSAJES DE ESTADO
+   ========================================= */
+
+#message {
+    min-height: 1.5em;
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   20. PIE DE PÁGINA
+   ========================================= */
+
+footer {
+    text-align: center;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    font-size: 0.85rem;
+}
+
+
+/* =========================================
+   21. ANIMACIÓN DE ENTRADA DE TAREAS
+   ========================================= */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   22. DISEÑO RESPONSIVE
+   Adaptación a dispositivos móviles
+   ========================================= */
+
+@media (max-width: 560px) {
+
+    .todo-container {
+        padding: 16px;
+        margin: 12px auto;
+    }
+
+    .hero {
+        padding: 14px;
+    }
+
+    .hero h2 {
+        font-size: 1.4rem;
+    }
+
+    .stats {
+        gap: 5px;
+    }
+
+    .stats div {
+        padding: 8px;
+        font-size: 0.75rem;
+    }
+
+    .entry {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    li {
+        flex-wrap: wrap;
+    }
+
+    li span {
+        flex-basis: 65%;
+    }
+
+}
+
+
+/* =========================================
+   23. ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
 }

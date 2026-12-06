@@ -1,27 +1,158 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do List</title>
+
+    <title>TaskFlow | Gestor de tareas</title>
+
+    <!-- Hoja de estilos CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Icono local de la página -->
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+
+    <!-- Archivo JavaScript -->
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-<div class="todo-container">
-    <h1>To-Do List</h1>
+    <!-- Contenedor principal -->
+    <main class="todo-container">
 
-    <!-- Input field to add new tasks -->
-    <input type="text" id="taskInput" placeholder="Add a new task">
-    
-    <!-- Button to add a new task to the list -->
-    <button class="add-btn" onclick="addTask()">Add Task</button>
-    
-    <!-- Unordered list to display the tasks -->
-    <ul class="todo-list" id="todoList"></ul>
-</div>
+        <!-- Encabezado de la aplicación -->
+        <header class="top">
 
-<script src="script.js"></script>
+            <div class="brand">
+                <img src="img/logo.svg" alt="" width="44" height="44">
+                <h1>TaskFlow</h1>
+            </div>
+
+            <button id="theme" type="button" aria-pressed="false">
+                Modo claro
+            </button>
+
+        </header>
+
+        <!-- Sección de bienvenida -->
+        <section class="hero" aria-labelledby="welcome">
+
+            <div>
+                <h2 id="welcome">Organiza tu día</h2>
+                <p>Pequeños pasos, grandes resultados.</p>
+            </div>
+
+            <img src="img/productividad.svg"
+                 alt="Ilustración de una lista de tareas">
+
+        </section>
+
+        <!-- Sección de estadísticas y progreso -->
+        <section aria-labelledby="summary">
+
+            <h2 id="summary">Tu progreso</h2>
+
+            <div class="stats" aria-live="polite">
+
+                <div>
+                    Total
+                    <strong id="total">0</strong>
+                </div>
+
+                <div>
+                    Pendientes
+                    <strong id="pending">0</strong>
+                </div>
+
+                <div>
+                    Completadas
+                    <strong id="completed">0</strong>
+                </div>
+
+            </div>
+
+            <!-- Barra de progreso -->
+            <progress id="progress"
+                      value="0"
+                      max="1"
+                      aria-label="Progreso de tareas">
+            </progress>
+
+        </section>
+
+        <!-- Sección de administración de tareas -->
+        <section aria-labelledby="tasks">
+
+            <h2 id="tasks">Mis tareas</h2>
+
+            <!-- Formulario para agregar tareas -->
+            <form id="taskForm">
+
+                <label for="taskInput">Nueva tarea</label>
+
+                <div class="entry">
+
+                    <input id="taskInput"
+                           placeholder="Ej. Estudiar Diseño Web"
+                           maxlength="150"
+                           required>
+
+                    <button class="add-btn">
+                        Agregar
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Mensajes de estado -->
+            <p id="message" role="status"></p>
+
+            <!-- Filtros de tareas -->
+            <div class="filters"
+                 role="group"
+                 aria-label="Filtrar tareas">
+
+                <button data-filter="all" aria-pressed="true">
+                    Todas
+                </button>
+
+                <button data-filter="pending" aria-pressed="false">
+                    Pendientes
+                </button>
+
+                <button data-filter="completed" aria-pressed="false">
+                    Completadas
+                </button>
+
+            </div>
+
+            <!-- Lista dinámica de tareas -->
+            <ul class="todo-list" id="todoList"></ul>
+
+            <!-- Imagen local cuando no existen tareas -->
+            <div id="empty">
+
+                <img src="img/sin-tareas.svg"
+                     alt=""
+                     width="100"
+                     height="90">
+
+                <p>No hay tareas en esta vista.</p>
+
+            </div>
+
+        </section>
+
+        <!-- Pie de página -->
+        <footer>
+            TaskFlow · Diseño Web II · 2026
+        </footer>
+
+    </main>
 
 </body>
+
 </html>
